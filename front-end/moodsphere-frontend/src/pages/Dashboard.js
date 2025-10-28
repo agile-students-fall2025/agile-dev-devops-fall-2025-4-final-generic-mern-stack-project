@@ -55,7 +55,7 @@ function Dashboard() {
   };
 
   const handleWriteReflection = () => {
-    console.log('Write Reflection clicked');
+    navigate("/reflections");
   };
 
   return (
