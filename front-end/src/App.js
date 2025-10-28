@@ -31,7 +31,8 @@ import Settings from "./Settings.js";
 import AllTasks from "./pages/AllTasks.jsx";
 import CalendarPage from "./Calendar.js";
 import AddTask from "./pages/AddTasks.jsx";
-import Profile from "./profilePage.js"
+import Profile from "./profilePage.js";
+import AiSuggestions from "./AISuggestions.js";
 
 
 
@@ -45,7 +46,7 @@ export default function App(){
         <Route path="/calendar/new" element={<AddTask />} />
         {/* <Route path="/daily" element={<Navigate to="/daily" replace />} /> */}
         <Route path="/calendar" element={<Placeholder title="Calendar" />} />
-        <Route path="/ai" element={<Placeholder title="AI Suggestions" />} />
+        <Route path="/AISuggestions" element={<AiSuggestions/>} />        
         <Route path="/profilePage" element={<Profile />} />
         {/* <Route path="/all" element={Wrap(<Placeholder title="All Tasks" />)} />
         <Route path="/account" element={Wrap(<Placeholder title="Account" />)} /> */}
