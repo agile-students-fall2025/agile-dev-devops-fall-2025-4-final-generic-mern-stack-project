@@ -56,9 +56,9 @@ export default function AiSuggestions() {
 
   //will change with implementation of backend
   const initialBusySlots = [ 
-    [timeToMinutes("12:00"), timeToMinutes("17:00")], // Classes
-    [timeToMinutes("00:00"), timeToMinutes("08:00")], // Sleep
-    [timeToMinutes("18:00"), timeToMinutes("19:00")], // Dinner
+    [timeToMinutes("12:00"), timeToMinutes("17:00")], // Classes - random things
+    [timeToMinutes("00:00"), timeToMinutes("08:00")], // Sleep - random things
+    [timeToMinutes("18:00"), timeToMinutes("19:00")], // Dinner - random things
   ];
 
   const initialTasks = [
