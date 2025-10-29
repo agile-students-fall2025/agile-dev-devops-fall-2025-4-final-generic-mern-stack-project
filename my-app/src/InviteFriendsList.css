@@ -1,0 +1,44 @@
+.InviteFriendsList {
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 24px;
+    font-family: "Inter", "Segoe UI", Roboto, sans-serif;
+    color: #222;
+    background: #fafafa;
+    text-align: center;
+  }
+  
+  .back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: #111;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    margin-bottom: 30px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  }
+  
+  .back-button:hover {
+    background: #333;
+    transform: translateY(-2px);
+  }
+  
+  .back-button:active {
+    transform: scale(0.98);
+  }
+  
+  .friend-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    justify-items: center;
+    margin-top: 20px;
+  }
