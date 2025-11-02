@@ -1,0 +1,93 @@
+.settings-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center; 
+  min-height: 100vh;
+  background-color: #f2f2f2;
+  font-family: "Inter", sans-serif;
+  transition: background-color 0.3s, color 0.3s;
+  padding: 20px;
+}
+
+.settings-box {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  width: 90%;
+  max-width: 400px;
+  padding: 24px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.settings-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-align: center;
+  color: #222;
+  margin-bottom: 16px;
+}
+
+.settings-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 16px 18px;
+  border: none;
+  background: transparent;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #333;
+  border-bottom: 1px solid #e6e6e6;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  text-align: left;
+}
+
+.settings-btn:last-child {
+  border-bottom: none;
+}
+
+.settings-btn:hover {
+  background-color: #f8f8f8;
+}
+
+.settings-btn.delete {
+  color: #e63946;
+  font-weight: 600;
+  justify-content: center;
+}
+
+.settings-btn.delete:hover {
+  background-color: #ffecec;
+}
+
+body.dark-mode .settings-container {
+  background-color: #121212 !important;
+  color: #f1f1f1 !important;
+}
+
+body.dark-mode .settings-box {
+  background-color: #1e1e1e !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.6);
+}
+
+body.dark-mode .settings-title {
+  color: #f1f1f1 !important;
+}
+
+body.dark-mode .settings-btn {
+  color: #f1f1f1 !important;
+  border-bottom: 1px solid #333;
+}
+
+body.dark-mode .settings-btn:hover {
+  background-color: #2a2a2a !important;
+}
+
+body.dark-mode .settings-btn.delete {
+  color: #ff5c5c !important;
+}
