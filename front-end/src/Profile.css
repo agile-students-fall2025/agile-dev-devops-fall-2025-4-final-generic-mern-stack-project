@@ -1,0 +1,226 @@
+@import url('https://fonts.googleapis.com/css2?family=Narnoor&family=MuseoModerno&display=swap');
+
+/* Match home screen background and base styling */
+/* ensure predictable box sizing */
+*, *::before, *::after { box-sizing: border-box; }
+
+#profile-content {
+  width: 100vw;
+  min-height: 100vh;
+  /* Use same background image as Home for consistency */
+  background-image: url("../public/background.svg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* use same base font as Home */
+  font-family: "Poppins", sans-serif;
+  box-sizing: border-box;
+  padding: 20px; /* ensure content doesn't touch edges */
+}
+
+#gradient-blob {
+  position: absolute;
+  width: 800px;
+  height: 700px;
+  right: 0;
+  top: 0;
+  filter: blur(150px);
+  flex-shrink: 0;
+  z-index: 0;
+}
+
+#logo {
+  position: absolute;
+  left: 20px;
+  top: 20px;
+  font-family: 'MuseoModerno', sans-serif;
+  font-weight: 400;
+  font-size: 48px;
+  color: #000;
+  z-index: 2;
+  margin: 0;
+}
+
+/* Make profile card visually consistent with Home's card styles */
+/* responsive, same scale as Home cards */
+#profile-card {
+  position: relative;
+  width: min(720px, 92%); /* slightly narrower */
+  max-width: 720px;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  padding: 28px 24px; /* reduced padding to save vertical space */
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1;
+  margin: 0 auto;
+}
+
+#profile-card .close-btn {
+  position: absolute;
+  top: 40px;
+  right: 50px;
+  background: transparent;
+  border: none;
+  font-size: 48px;
+  cursor: pointer;
+  color: #000;
+  padding: 0;
+  margin: 0;
+  width: auto;
+  line-height: 1;
+}
+
+#profile-card .close-btn:hover {
+  background: transparent;
+  opacity: 0.7;
+}
+
+#profile-title {
+  font-family: 'Narnoor', serif;
+  font-weight: 400;
+  /* match Home modal/title scale (1.5rem) */
+  font-size: 1.5rem;
+  color: #000;
+  margin: 0 0 18px 0;
+  line-height: normal;
+}
+
+#profile-image-container {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+#profile-image {
+  width: 110px;
+  height: 110px;
+  border-radius: 110px;
+  overflow: hidden;
+  background: #f3f4f8; /* subtle fill so contain doesn't look like a hole */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#profile-image img {
+  width: 100%;
+  height: 100%;
+  /* Use contain so the full avatar is visible inside the circular frame. */
+  object-fit: contain;
+  object-position: center center;
+  display: block;
+}
+
+#edit-icon {
+  position: absolute;
+  right: -10px;
+  top: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #EEE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#edit-icon img {
+  width: 24px;
+  height: 24px;
+}
+
+#username {
+  font-family: 'Narnoor', serif;
+  font-weight: 400;
+  /* slightly smaller than title; match Home greeting scale */
+  font-size: 1.125rem;
+  color: #000;
+  text-align: center;
+  margin-bottom: 14px;
+  line-height: normal;
+}
+
+/* Inputs: smaller padding/height to avoid overflow at 100% zoom */
+#profile-card input {
+  width: 80%;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.6);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.08);
+  color: #111;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem; /* match Home modal-input */
+}
+
+#profile-card input::placeholder {
+  color: black;
+  font-size: 24px;
+}
+
+#profile-card button {
+  /* match input field sizing */
+  width: 80%;
+  padding: 10px 14px;
+  background-color: #000;
+  color: #fff;
+  border-radius: 10px;
+  font-size: 1rem; /* match Home create-btn/modal button */
+  font-family: 'Poppins', sans-serif;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#profile-card button:hover {
+  background-color: #333;
+}
+
+/* button spacing reduced */
+#profile-card .save-btn {
+  margin-top: 18px;
+  margin-bottom: 10px;
+}
+
+#profile-card .logout-btn {
+  margin-top: 6px;
+  margin-bottom: 6px;
+}
+
+@media (max-width: 800px) {
+  #profile-card {
+    width: 80%;
+    border-radius: 61px;
+  }
+
+  #profile-title {
+    font-size: 36px;
+  }
+
+  #username {
+    font-size: 28px;
+  }
+
+  #profile-card input {
+    width: 70%;
+    font-size: 18px;
+  }
+
+  #profile-card input::placeholder {
+    font-size: 18px;
+  }
+
+  #profile-card button {
+    font-size: 18px;
+  }
+}
