@@ -1,0 +1,68 @@
+.pet-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding-top: 40px;
+  padding-bottom: 70px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8f5e9 100%);
+  position: relative;
+}
+
+.xp-container {
+  margin-bottom: 10px;
+}
+
+.xp-bar-bg {
+  background: #eee;
+  width: 200px;
+  margin: auto;
+  border-radius: 6px;
+}
+
+.xp-bar-fill {
+  height: 12px;
+  background: #6fa3ef;
+  border-radius: 6px;
+}
+
+.mid-section {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 20px;
+}
+
+.status-pie {
+  width: 250px;   
+  height: 400px;
+  margin: auto;
+}
+
+.goals-panel {
+  text-align: left;
+  margin-left: 15px;
+}
+
+
+.goal-bar-bg {
+  background: #eee;
+  width: 120px;
+  height: 8px;
+  border-radius: 4px;
+}
+
+.goal-bar-fill {
+  background: #6fa3ef;
+  height: 8px;
+  border-radius: 4px;
+}
+
+#date-top-right {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  margin: 0;
+  font-size: 0.9rem;
+}
