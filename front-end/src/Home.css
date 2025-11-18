@@ -1,0 +1,36 @@
+.home-container {
+  margin-top: calc(var(--app-header-offset, 80px) + 0.5rem); /* responsive top margin */
+  padding: 1rem;
+  background: #f8f9fb;
+}
+
+.home-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+/* Search input uses global .search-input class from App.css */
+.home-header .search-input {
+  display: block;
+  margin: 0 auto;
+}
+
+/* Masonry layout */
+.skill-grid {
+  column-count: 2; /* start with 2 columns for mobile */
+  column-gap: 1rem;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+@media (min-width: 600px) {
+  .skill-grid {
+    column-count: 3;
+  }
+}
+
+@media (min-width: 900px) {
+  .skill-grid {
+    column-count: 4;
+  }
+}
