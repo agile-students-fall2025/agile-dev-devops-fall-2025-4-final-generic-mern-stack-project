@@ -1,0 +1,26 @@
+.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 65px;
+  background: #ffffffcc;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #e0e0e0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-container {
+  text-align: center;
+}
+
+.app-title {
+  font-family: fantasy;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: cornflowerblue;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
