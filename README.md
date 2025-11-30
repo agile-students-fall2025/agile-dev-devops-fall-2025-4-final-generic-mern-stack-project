@@ -1,19 +1,66 @@
-# Project Repository
+# gesturetalk
 
-This repository will be used for team projects.
+# Product Vision Statement
+- Shuwa is a live video conference app designed to translate sign language into summarized text during a meeting, recognizing short and simple signs through a web cam and display translated short summary captions.
 
-Several sets of instructions are included in this repository. They should each be treated as separate assignments with their own due dates and sets of requirements.
+# Team Members
+| Name | Sprint 0 | Sprint 1 |  Sprint 2 | Sprint 3 |  Sprint 4 |
+| :------- | :------: | -------: | -------: | -------: |  -------: |
+| [Iva Park](https://github.com/ivapark)  | --- | Product Owner |  ---  | ---  | --- |
+| [Jasmine Fan](https://github.com/jasmine7310)  | Product Owner  | ---  |  ---  | Scrum Master  | --- |
+| [Terry Cao](https://github.com/cao-exe)  | Scrum Master  |   ---  | Product Owner  | --- | --- |
+| [Walker Tupman](https://github.com/bestole)  | ---  | Scrum Master |  ---  | Product Owner | --- |
+| [Venetia Liu](https://github.com/venetialiu)  | ---  | ---  | Scrum Master  | ---  | --- |
 
-1. See the [App Map & Wireframes](instructions-0a-app-map-wireframes.md) and [Prototyping](./instructions-0b-prototyping.md) instructions for the requirements of the initial user experience design of the app.
+# Project History
+- Shuwa came to be through the Agile Software Development & DevOps class for Fall 2025. Our team completed a project proposal to work on for the entire semester, the outcome of that being Shuwa. We also wanted to build a sign language interpreter for the sake of accessibility. A person who understands sign language and can readily translate it is not always available. So, by usingShuwa, anyone can translate sign language to text.
 
-1. Delete the contents of this file and replace with the contents of a proper README.md, as described in the [project setup instructions](./instructions-0c-project-setup.md)
+# How to Contribute
+- [CONTRIBUTING.md](./CONTRIBUTING.md)
 
-1. See the [Sprint Planning instructions](instructions-0d-sprint-planning.md) for the requirements of Sprint Planning for each Sprint.
+# How to Build and Test (Locally)
+ Copy the repository onto your local computer
 
-1. See the [Front-End Development instructions](./instructions-1-front-end.md) for the requirements of the initial Front-End Development.
+ Open the terminal and change into the front-end folder with the command:
 
-1. See the [Back-End Development instructions](./instructions-2-back-end.md) for the requirements of the initial Back-End Development.
+``` cd front-end ```
 
-1. See the [Database Integration instructions](./instructions-3-database.md) for the requirements of integrating a database into the back-end.
+ run npm install to install all dependencies:
 
-1. See the [Deployment instructions](./instructions-4-deployment.md) for the requirements of deploying an app.
+``` npm install ```
+ 
+ run npm start to run the React.js server:
+
+``` npm start ```
+
+Go back to project dir
+
+``` cd .. ```
+
+Go to back-end dir
+
+``` cd back-end ```
+
+ run npm install to install all dependencies:
+
+``` npm install ```
+
+Before running back-end, please make a .env in the back-end folder with the following and fill out the required information:
+~~~
+OPENROUTER_MODEL=openai/gpt-oss-20b:free
+OPENROUTER_API_KEY=[api key]
+MONGODB_URI=[mongoDB Atlas cluster]
+PORT=5000
+SERVER_URL=http://localhost:3001/
+JWT_SECRET=local_testing_secret
+JWT_EXPIRES_IN=7d
+~~~
+ 
+ run npm start to run the Express.js server & MongoDB
+
+``` npm start ```
+
+# Additional Information
+- [UX-DESIGN.md](./UX-DESIGN.md)
+
+
