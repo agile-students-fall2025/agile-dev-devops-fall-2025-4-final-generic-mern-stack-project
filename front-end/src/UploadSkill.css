@@ -1,0 +1,248 @@
+/* Page container mirrors Profile/Chat */
+.upload-skill-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  background: #fafafa;
+  box-sizing: border-box;
+  overflow: hidden; /* inner body scrolls */
+  font-family: "Inter", sans-serif;
+}
+
+.upload-skill-header {
+  position: fixed;
+  top: calc(var(--app-header-offset, 64px) - 8px);
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  position: fixed;
+  z-index: 10;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.back-btn {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  color: #333;
+  border-radius: 50%;
+  padding: 6px;
+  min-width: 36px;
+  min-height: 36px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  margin-right: 8px;
+}
+
+.back-btn:hover {
+  background: #f0f0f0;
+}
+
+.upload-skill-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.upload-skill-body {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-top: calc(var(--app-header-offset, 64px) + 80px); /* account for fixed header + breathing room */
+  padding-bottom: calc(var(--app-footer-offset, 200px) + env(safe-area-inset-bottom));
+}
+
+.upload-skill-container {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.upload-skill-section-title {
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.upload-skill-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.upload-skill-form label {
+  font-weight: 600;
+  color: #333;
+}
+
+/* Form inputs now use global .form-input class from App.css */
+
+.upload-skill-form input[type="file"] {
+  border: none;
+  background: #fff;
+}
+
+.preview-video {
+  width: 100%;
+  border-radius: 10px;
+  margin-top: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.submit-btn {
+  background-color: var(--primary-color, #1976d2);
+  color: white;
+  font-weight: var(--btn-font-weight, 600);
+  border: none;
+  border-radius: var(--btn-border-radius, 10px);
+  padding: var(--btn-padding, 12px 24px);
+  cursor: pointer;
+  font-size: var(--btn-font-size, 16px);
+  margin-top: 10px;
+  transition: all var(--transition-fast, 0.2s ease);
+  box-shadow: 0 2px 8px rgba(25, 118, 210, 0.2);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.submit-btn:hover {
+  background-color: var(--primary-hover, #1565c0);
+  box-shadow: 0 4px 12px rgba(25, 118, 210, 0.3);
+  transform: translateY(-1px);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+.upload-popup {
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: #e6ffed;
+  color: #0f5132;
+  border: 1px solid #badbcc;
+  border-radius: 8px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.upload-message {
+  text-align: center;
+  margin-top: 16px;
+  color: #333;
+  font-weight: 500;
+}
+
+/* Button blue color consistency */
+.EditProfileButton, .AccountSettingsButton, .SavedSkillsButton, .SkillCard, .UploadButton, .SaveButton {
+  background: #1976d2;
+  color: #fff;
+  border: none;
+}
+.EditProfileButton:hover, .AccountSettingsButton:hover, .SavedSkillsButton:hover, .SkillCard:hover, .UploadButton:hover, .SaveButton:hover {
+  background: #1565c0;
+  color: #fff;
+}
+
+/* Dark mode: same blue for buttons */
+body.dark-mode .EditProfileButton,
+body.dark-mode .AccountSettingsButton,
+body.dark-mode .SavedSkillsButton,
+body.dark-mode .SkillCard,
+body.dark-mode .UploadButton,
+body.dark-mode .SaveButton {
+  background: #1976d2 !important;
+  color: #fff !important;
+  border: none !important;
+}
+body.dark-mode .EditProfileButton:hover,
+body.dark-mode .AccountSettingsButton:hover,
+body.dark-mode .SavedSkillsButton:hover,
+body.dark-mode .SkillCard:hover,
+body.dark-mode .UploadButton:hover,
+body.dark-mode .SaveButton:hover {
+  background: #1565c0 !important;
+  color: #fff !important;
+}
+
+@media (max-width: 480px) {
+  .upload-skill-container { padding: 16px; }
+  .upload-skill-form {
+    gap: 10px;
+  }
+  .submit-btn {
+    font-size: 0.95rem;
+    padding: 10px 0;
+  }
+}
+
+body.dark-mode .upload-skill-page {
+  background-color: #121212 !important;
+}
+
+body.dark-mode .upload-skill-header {
+  background-color: #121212 !important;
+  border-bottom: 1px solid #2c2c2c !important;
+}
+
+body.dark-mode .back-btn {
+  color: #f1f1f1 !important;
+}
+
+body.dark-mode .back-btn:hover {
+  background: #2c2c2c !important;
+}
+
+body.dark-mode .upload-skill-title {
+  color: #f1f1f1 !important;
+}
+
+body.dark-mode .upload-skill-body {
+  background-color: #121212 !important;
+}
+
+body.dark-mode .upload-skill-container {
+  background-color: #121212 !important;
+  color: #f1f1f1 !important;
+}
+
+body.dark-mode .upload-skill-title {
+  color: #ffffff !important;
+}
+
+body.dark-mode .upload-skill-form label {
+  color: #e0e0e0 !important;
+}
+
+/* Dark mode input styles now handled globally in App.css */
+
+body.dark-mode .upload-skill-form input[type="file"] {
+  background: #2b2b2b !important;
+  color: #fff !important;
+}
+
+body.dark-mode .submit-btn {
+  background-color: #1976d2 !important;
+  color: #fff !important;
+}
+
+body.dark-mode .submit-btn:hover {
+  background-color: #1565c0 !important;
+}
+
+body.dark-mode .upload-message {
+  color: #e0e0e0 !important;
+}
+

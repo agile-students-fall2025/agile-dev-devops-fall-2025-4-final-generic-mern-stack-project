@@ -1,0 +1,276 @@
+/* Requests Page - Consistent with app styling */
+.requests-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #fafafa;
+  overflow: hidden;
+}
+
+/* Fixed header */
+.requests-header {
+ position: fixed;
+  top: calc(var(--app-header-offset, 64px) - 8px);
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  position: fixed;
+  z-index: 10;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.requests-header h2 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+/* Add back button styling to match other headers */
+.requests-header .back-btn {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  color: #333;
+  border-radius: 50%;
+  padding: 6px;
+  min-width: 36px;
+  min-height: 36px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  margin-right: 8px;
+}
+
+.requests-header .back-btn:active,
+.requests-header .back-btn:hover {
+  background: #e0e0e0;
+}
+
+/* Scrollable content */
+.requests-content {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0;
+  padding-top: calc(var(--app-header-offset, 64px) + 4rem);
+  padding-bottom: calc(var(--app-footer-offset, 200px) + 1rem);
+}
+
+.requests-content .no-requests {
+  text-align: center;
+  color: #777;
+  margin-top: 40px;
+}
+
+.requests-content .request-card {
+  max-width: 500px;
+  margin: 0 auto 16px auto;
+  background: #fff;
+  border-radius: 16px;
+  /* padding: 18px; */
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.1s ease;
+}
+
+.requests-content .request-card:hover {
+  transform: scale(1.02);
+}
+
+.request-info {
+  text-align: center;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.request-name {
+  display: block;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #111;
+  margin-bottom: 4px;
+}
+
+.request-skill {
+  display: block;
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.request-buttons {
+  display: flex;
+  gap: 14px;
+  width: 100%;
+  justify-content: center;
+}
+
+.accept-btn,
+.decline-btn {
+  flex: 1;
+  max-width: 120px;
+  padding: var(--btn-padding, 12px 24px);
+  border: none;
+  border-radius: var(--btn-border-radius, 10px);
+  font-size: var(--btn-font-size, 16px);
+  font-weight: var(--btn-font-weight, 600);
+  cursor: pointer;
+  transition: all var(--transition-fast, 0.2s ease);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.accept-btn {
+  background-color: var(--primary-color, #1976d2);
+  color: white;
+}
+
+.decline-btn {
+  background-color: var(--danger-color, #e63946);
+  color: white;
+}
+
+.accept-btn:hover {
+  background-color: var(--primary-hover, #1565c0);
+  box-shadow: 0 4px 12px rgba(25, 118, 210, 0.3);
+  transform: translateY(-1px);
+}
+
+.decline-btn:hover {
+  background-color: var(--danger-hover, #d62839);
+  box-shadow: 0 4px 12px rgba(230, 57, 70, 0.3);
+  transform: translateY(-1px);
+}
+
+.accept-btn:active,
+.decline-btn:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 480px) {
+  .requests-container {
+    margin-top: 70px;
+    padding: 12px;
+  }
+
+  .request-card {
+    padding: 16px;
+  }
+
+  .accept-btn,
+  .decline-btn {
+    max-width: 100px;
+    font-size: 0.9rem;
+    padding: 10px 0;
+  }
+}
+
+/* Button blue color consistency */
+.EditProfileButton, .AccountSettingsButton, .SavedSkillsButton, .SkillCard, .UploadButton, .SaveButton, .accept-btn, .decline-btn {
+  background: #1976d2;
+  color: #fff;
+  border: none;
+}
+.EditProfileButton:hover, .AccountSettingsButton:hover, .SavedSkillsButton:hover, .SkillCard:hover, .UploadButton:hover, .SaveButton:hover, .accept-btn:hover, .decline-btn:hover {
+  background: #1565c0;
+  color: #fff;
+}
+
+/* Dark mode: same blue for buttons */
+body.dark-mode .EditProfileButton,
+body.dark-mode .AccountSettingsButton,
+body.dark-mode .SavedSkillsButton,
+body.dark-mode .SkillCard,
+body.dark-mode .UploadButton,
+body.dark-mode .SaveButton,
+body.dark-mode .accept-btn,
+body.dark-mode .decline-btn {
+  background: #1976d2 !important;
+  color: #fff !important;
+  border: none !important;
+}
+body.dark-mode .EditProfileButton:hover,
+body.dark-mode .AccountSettingsButton:hover,
+body.dark-mode .SavedSkillsButton:hover,
+body.dark-mode .SkillCard:hover,
+body.dark-mode .UploadButton:hover,
+body.dark-mode .SaveButton:hover,
+body.dark-mode .accept-btn:hover,
+body.dark-mode .decline-btn:hover {
+  background: #1565c0 !important;
+  color: #fff !important;
+}
+
+/* Dark mode */
+body.dark-mode .requests-page {
+  background-color: #121212 !important;
+}
+
+body.dark-mode .requests-header {
+  background-color: #121212 !important;
+  border-bottom: 1px solid #333 !important;
+}
+
+body.dark-mode .requests-header h2 {
+  color: #f1f1f1 !important;
+}
+
+body.dark-mode .requests-container {
+  background-color: #121212 !important;
+  color: #f1f1f1 !important;
+}
+
+body.dark-mode .requests-title {
+  color: #ffffff !important;
+}
+
+body.dark-mode .request-card {
+  background: transparent !important;
+  color: #f1f1f1 !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4) !important;
+}
+
+body.dark-mode .request-name {
+  color: #fff !important;
+}
+
+body.dark-mode .request-skill {
+  color: #ccc !important;
+}
+
+body.dark-mode .no-requests {
+  color: #999 !important;
+}
+
+body.dark-mode .accept-btn {
+  background-color: #4caf50 !important; 
+  color: #fff !important;
+  border: none !important;
+}
+
+body.dark-mode .accept-btn:hover {
+  background-color: #43a047 !important;
+}
+
+body.dark-mode .decline-btn {
+  background-color: #f44336 !important; 
+  color: #fff !important;
+  border: none !important;
+}
+
+body.dark-mode .decline-btn:hover {
+  background-color: #e53935 !important;
+}
+
+
+
