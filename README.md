@@ -1,4 +1,42 @@
-# Project Repository
+## Product Vision Statement
+**Rendezvous** empowers groups of friends to effortlessly plan social outings by transforming indecisive group chats into an organized, collaborative experience.  
+Our vision is to make spontaneous hangouts exciting rather than stressful, by encouraging discovery of new places and creating lasting memories along the way.
+
+## Core Team
+
+| Name & GitHub | Role |
+|:--------------|:-----|
+| [Catalin Botezat](https://github.com/CatalinMoldova) | |
+| [Deema Hazim](https://github.com/deema-hazim) | Product Owner |
+| [Nada Beltagui](https://github.com/nadsb26) | |
+| [Nursultan Sagyntay](https://github.com/kazakhpunk) | Scrum Master |
+| [Zavier Shaikh](https://github.com/zs-5) | |
+
+## Project Description
+
+**Rendezvous** is a social planning app designed for university students and young adults who love going out with friends but struggle with the *“Where should we go?”* dilemma.  
+Instead of relying on endless group chats and scattered social media saves, Rendezvous offers a shared, centralized bucket list where friends can add cafes, restaurants, and activities they find online. When a user finds a new spot they like, they can add it directly into the app. The app then uses AI extraction tools to automatically pull key info such as name, cost, type of activity, etc.
+
+When it’s time to hang out, users can:
+- **Filter activities** by location, budget, category, etc.  
+- **Let the app decide** through fun features like a wheel spin or card draw  
+- **Record memories** by marking outings as “done” and adding photos and captions
+
+Rendezvous is built to make social planning smoother, quicker, and more fun by helping friend groups spend less time deciding and more time experiencing.
+
+## Project History
+
+The idea for **rendezvous** came from our own experiences as university students constantly trying to plan group outings. We noticed that group chats were full of “we should go here!” messages, but when the time came, no one could remember where or decide on a plan. This frustration inspired us to design a system that organizes shared ideas into a practical, fun tool for decision-making.  
+
+## How to Contribute
+
+More information on how to contribute can be found [here](https://github.com/agile-students-fall2025/4-final-random_sydneian/blob/master/CONTRIBUTING.md)!
+
+## How to Build and Test
+
+Not there yet.
+
+### Project Links
 
 This repository will be used for team projects.
 
@@ -17,3 +55,44 @@ Several sets of instructions are included in this repository. They should each b
 1. See the [Database Integration instructions](./instructions-3-database.md) for the requirements of integrating a database into the back-end.
 
 1. See the [Deployment instructions](./instructions-4-deployment.md) for the requirements of deploying an app.
+
+## How to Start
+
+### Prerequisites
+- Node.js (v18 or higher recommended)
+- npm
+
+### Front-End
+1. Navigate to the front-end directory:
+   ```bash
+   cd front-end
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+   The app will be available at `http://localhost:3000` (or the port shown in the terminal).
+
+### Back-End
+1. Navigate to the back-end directory:
+   ```bash
+   cd back-end
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Create a `.env` file in the back-end directory with your environment variables (if needed).
+4. Start the development server:
+   ```bash
+   npm run dev
+   ```
+   Or to start without watch mode:
+   ```bash
+   npm start
+   ```
+   The backend will be available at `http://localhost:8000` (or the port shown in the terminal).
