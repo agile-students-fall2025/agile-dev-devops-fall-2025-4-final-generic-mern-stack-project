@@ -430,7 +430,25 @@ app.post("/api/updateuserdata", async (req, res) => {
 
 // ============== Pet API ==============
 
-// GET /api/pet —— back to pet
+function mapPetToResponse(pet) {
+  const status = pet.status || "stage1";
+  const stage =
+    status === "stage1" ? 1 :
+    status === "stage2" ? 2 :
+    3; // 默认 3
+
+  return {
+    id: pet._id.toString(),
+    name: pet.name,
+    user_id: pet.user_id.toString(),
+    xp: pet.xp,
+    level: pet.level,
+    stage,      
+    status,      
+  };
+}
+
+// GET /api/pet 
 app.get("/api/pet", async (req, res) => {
   try {
     const userId = getUserIdFromRequest(req);
@@ -438,10 +456,8 @@ app.get("/api/pet", async (req, res) => {
       return res.status(401).json({ error: "Invalid or missing token" });
     }
 
-    // get from DB 
     let pet = await Pet.findOne({ user_id: userId });
 
-    // 如果没有宠物，就从 pet_seed.json 初始化一只
     if (!pet) {
       const seedPath = path.join(__dirname, "temp_data", "pet_seed.json");
       const seedArray = JSON.parse(readFileSync(seedPath, "utf-8"));
@@ -461,21 +477,14 @@ app.get("/api/pet", async (req, res) => {
       });
     }
 
-    res.json({
-      id: pet._id.toString(),
-      name: pet.name,
-      user_id: pet.user_id.toString(),
-      xp: pet.xp,
-      level: pet.level,
-      status: pet.status,
-    });
+    res.json(mapPetToResponse(pet));
   } catch (error) {
     console.error("Error fetching pet:", error);
     res.status(500).json({ error: "Failed to load pet" });
   }
 });
 
-// POST /api/pet/xp 
+// POST /api/pet/xp
 app.post("/api/pet/xp", async (req, res) => {
   try {
     const userId = getUserIdFromRequest(req);
@@ -491,7 +500,7 @@ app.post("/api/pet/xp", async (req, res) => {
 
     const updatedPet = await upgrade(userId, gainedXp);
 
-    res.json(updatedPet);
+    res.json(mapPetToResponse(updatedPet));
   } catch (error) {
     console.error("Error upgrading pet:", error);
     res.status(500).json({ error: "Failed to update pet XP" });

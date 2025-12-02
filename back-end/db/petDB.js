@@ -1,22 +1,17 @@
 // back-end/db/petDB.js
-import mongoose from "mongoose";
-import Pet from "../schemas/Pet.js";   // ✅ 修正路径！
+import Pet from "../schemas/Pet.js";
 
-// each 50 XP upgrades 1 level
-const XP_PER_LEVEL = 50;
+const XP_PER_LEVEL = 50;   // match wth frontend XPBar 
+const LEVELS_PER_STAGE = 33;
 
-// ---------- pet info ----------
+// show pet
 export async function showPetInfo(userId) {
   if (!userId) throw new Error("userId is required");
-
   const pet = await Pet.findOne({ user_id: userId });
-
-  if (!pet) return null;
-
-  return pet;
+  return pet || null;
 }
 
-// ---------- upgrade  ----------
+// upgrade
 export async function upgrade(userId, gainedXp) {
   if (!userId) throw new Error("userId is required");
 
@@ -25,16 +20,19 @@ export async function upgrade(userId, gainedXp) {
 
   pet.xp += gainedXp;
 
-  // Level ：floor(xp/50)+1
+  // Level：floor(xp / 50) + 1
   const newLevel = Math.floor(pet.xp / XP_PER_LEVEL) + 1;
   pet.level = newLevel;
 
-  //  Stage 33 elvel -> one stage
-  if (newLevel <= 33) pet.status = "stage1";
-  else if (newLevel <= 66) pet.status = "stage2";
-  else pet.status = "stage3";
+  // Stage
+  if (newLevel <= LEVELS_PER_STAGE) {
+    pet.status = "stage1";
+  } else if (newLevel <= LEVELS_PER_STAGE * 2) {
+    pet.status = "stage2";
+  } else {
+    pet.status = "stage3";
+  }
 
   await pet.save();
-
   return pet;
 }
