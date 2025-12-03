@@ -1,0 +1,72 @@
+// test/createboard.test.js (CommonJS version)
+const chai = require("chai");
+const chaiHttp = require("chai-http");
+const app = require("../app");
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+
+const { expect } = chai;
+chai.use(chaiHttp);
+
+let jwtToken;
+
+function createTempPng() {
+  const base64Png =
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGP4BwQACfsD/Qqk4mQAAAAASUVORK5CYII=";
+  const buf = Buffer.from(base64Png, "base64");
+  const tmpFile = path.join(os.tmpdir(), `test-${Date.now()}.png`);
+  fs.writeFileSync(tmpFile, buf);
+  return tmpFile;
+}
+
+before(async function () {
+  this.timeout(15000);
+  const ts = Date.now();
+  const payload = {
+    username: `cb_${ts}`,
+    email: `cb_${ts}@example.com`,
+    password: "Password123!",
+    confirmPassword: "Password123!",
+  };
+  const res = await chai.request(app).post("/auth/signup").send(payload);
+  expect(res).to.have.status(200);
+  jwtToken = res.body.token;
+});
+
+it("POST /api/boards/create returns 400 when title is missing", (done) => {
+  const tmpFile = createTempPng();
+  chai
+    .request(app)
+    .post("/api/boards/create")
+    .set("Authorization", `JWT ${jwtToken}`)
+    .field("descriptionLong", "A board without a title")
+    .attach("coverPhoto", tmpFile)
+    .end((err, res) => {
+      fs.unlinkSync(tmpFile);
+      expect(err).to.be.null;
+      expect(res).to.have.status(400);
+      expect(res.body).to.have.property("status", "error");
+      done();
+    });
+});
+
+it("POST /api/boards/create returns 201 when board is created successfully", (done) => {
+  const tmpFile = createTempPng();
+  chai
+    .request(app)
+    .post("/api/boards/create")
+    .set("Authorization", `JWT ${jwtToken}`)
+    .field("title", `Test Board ${Date.now()}`)
+    .field("descriptionLong", "A test board description")
+    .attach("coverPhoto", tmpFile)
+    .end((err, res) => {
+      fs.unlinkSync(tmpFile);
+      expect(err).to.be.null;
+      expect(res).to.have.status(201);
+      expect(res.body).to.have.property("status", "success");
+      expect(res.body).to.have.property("data");
+      expect(res.body.data).to.have.property("title");
+      done();
+    });
+});
