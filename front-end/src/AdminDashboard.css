@@ -1,0 +1,110 @@
+.admin-dashboard {
+  padding: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+  font-family: "Inter", sans-serif;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  gap: 1rem;
+}
+
+
+
+.admin-header h1 {
+  font-size: 2rem;
+  color: var(--color-text-primary);
+}
+
+.back-button {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  padding: 0.5rem;
+  line-height: 1;
+  color: var(--color-text-primary);
+  transition: color 0.2s;
+}
+
+.back-button:hover {
+  color: var(--color-text-dark);
+  background-color: transparent;
+}
+
+.reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.review-card {
+  background: var(--card-bg);
+  border: 1px solid var(--color-border-light);
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+.review-type {
+  font-weight: bold;
+  text-transform: uppercase;
+  background: var(--color-background-hover);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+}
+
+.review-subject {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.review-rating {
+  font-weight: bold;
+  color: var(--color-text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.review-text {
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  margin-bottom: 1rem;
+}
+
+.delete-button {
+  background-color: var(--color-error-red);
+  color: var(--color-white);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.delete-button:hover {
+  background-color: var(--color-error-red-hover);
+}
+
+.admin-loading,
+.admin-error {
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 1.2rem;
+}
+
+.admin-error {
+  color: var(--color-error-red);
+}
