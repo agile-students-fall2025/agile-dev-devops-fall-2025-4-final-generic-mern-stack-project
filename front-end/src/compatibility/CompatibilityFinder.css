@@ -1,0 +1,62 @@
+.compat-page {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 32px 20px 56px;
+}
+
+.compat-title {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  margin: 12px 0 8px;
+}
+
+.compat-subtitle {
+  text-align: center;
+  color: #555;
+  margin: 0 0 28px;
+}
+
+.compat-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.compat-btn {
+  width: 100%;
+  max-width: 400px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.5rem;
+  font-weight: 400;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.compat-btn:hover {
+  opacity: 0.9;
+}
+
+.compat-btn:active {
+  transform: translateY(1px);
+}
+
+.compat-back {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.compat-back a {
+  color: #3a3a3a;
+  text-decoration: none;
+}
+
+.compat-back a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .compat-btn { min-width: 100%; }
+}
