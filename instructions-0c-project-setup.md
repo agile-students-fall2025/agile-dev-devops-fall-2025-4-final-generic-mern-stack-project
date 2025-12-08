@@ -1,150 +1,91 @@
-# Project Kickoff
+# Contributing to MoodSphere
 
-Every individual and group must complete the following kickoff process to have the tools setup to allow them to collaborate effectively on team projects.
+This document outlines our team norms, workflows, and contribution guidelines. MoodSphere is being developed through an Agile framework, emphasizing collaboration, accountability, and thoughtful design. Our team strives to maintain high standards of communication, consistency, and quality throughout each sprint.
 
-## Assign roles
+## Team Values and Norms
 
-Each team will decide, using whatever decision-making process they prefer, on which two members will fill the initial roles of **Scrum Master** and **Product Owner**.
+Our team is committed to collaboration, accountability, and writing clean, maintainable code. We prioritize communication, respect, and openness to feedback as we build together.
 
-- all team members, including Scrum Master and Product Owner, are also **Developers** - everyone is expected to do the design and code work in every sprint.
-- these roles must shift every Sprint, so each team member should fill each role at least once.
-- each team must announce which team members are **Scrum Master** and **Product Owner** at the start of each Sprint
+### Team Collaboration
+- We communicate regularly through our group chat and scheduled weekly meetings.  
+- Daily standups last 10–15 minutes to share progress, blockers, and next steps.  
+- Team members are expected to respond to messages within **24 hours**.  
+- If a member is struggling with a task, they are encouraged to reach out early for support.  
+- Conflicts are resolved through **open discussion and majority consensus**.  
 
-## Set up Discord channels
+### Sprint Cadence
+- Each sprint runs for **two weeks**, balancing productivity with sustainability.  
+- Sprint Planning occurs at the beginning of each sprint to define the Sprint Backlog.  
+- Sprint Reviews happen at the end of each sprint to assess progress and improve processes.  
+- Roles such as **Scrum Master** and **Product Owner** rotate each sprint so every team member gains experience in leadership. 
 
-Discord is each team's primary communication tool. Each member's communications and contributions within Discord are tracked and may be used towards grading.
+## Coding Standards and Best Practices
 
-### Public communications channels
+All code contributions must:
+- Be **peer-reviewed** before merging into `main`.  
+- Pass all existing **tests and build checks**.  
+- Include **clear, descriptive commit messages**.  
+- Use **readable, self-documenting variable and function names**.  
+- Follow consistent formatting, indentation, and naming conventions.  
 
-Each team **must have at least one Discord channel** where the professor, and any course assistants, graders, and tutors are also invited to be members:
+When working on a new feature or fix, developers should create a dedicated **feature branch**, make commits frequently, and submit a **Pull Request** for review.
 
-Channel names must be short and consistent. For example, if a team is named `octopus`, their main channel should be called `octopus`.
+## GitHub Workflow
 
-- use this channel for general team communication
-- individual participation in this and other channels may be used towards each member's grade
+MoodSphere follows a structured GitHub workflow to ensure transparency and traceability.
 
-### Private communications channels
+### Labels
+Each issue must have one of the following labels:
+- `user story` — used for feature definitions and requirements.  
+- `task` — used for actionable development or setup work.  
+- `spike` — used for research, exploration, or technical investigation.  
 
-Communications within private channels or on communications systems where the stakeholders are not present are not visible to stakeholders and therefore will not be considered analyzing the engagement of any individual or of the team as a whole.
+Additional custom labels may be created as needed (e.g., `frontend`, `backend`, `documentation`).
 
-## Synchronize git and GitHub account usernames
+### Milestones
+The team uses milestones to organize work by sprint:
+- Sprint 0 — Project setup and planning  
+- Sprint 1 — Initial development and backend setup  
+- Sprint 2 — Feature expansion and UI improvements  
+- Sprint 3 — Testing and integration  
+- Sprint 4 — Final polish and presentation  
 
-In order to allow your managers to track your individual contribution to the project, it is imperative that you use the same username for both `git` on your local computer, where you will be making commits, and `GitHub`, where you will be doing pull requests.
+## Product Backlog and Issue Tracking
 
-To set your `git` username locally... change `'monalisa'` in the example to your own username:
+Our **Product Backlog** contains all User Stories that define project requirements and user-facing features.  
+Each User Story:
+- Is added as a GitHub Issue with the label `user story`.  
+- Follows the standard format:  
+  > *As a [type of user], I want to [do something] so that [goal or reason].*  
+- May include **Acceptance Criteria** and **Effort Estimation** (using Planning Poker).
 
-```bash
-git config --global user.name "monalisa"
-```
+From each User Story, the team breaks down smaller **Tasks** (implementation work) and **Spikes** (research or setup).  
+Each of these is created as its own Issue and linked to the parent User Story by referencing its Issue number.
 
-To ensure your `GitHub` username is used for all online activity, leave your account's `Name` field blank:
-![GitHub username settings](./github_username_settings.png)
+## Project Board and Workflow
 
-Once you've made a few contributions both locally and on GitHub, you can verify that the user names are the same in the `git` logs:
+Each sprint has its own **Task Board** under the GitHub “Projects” tab, with columns to visualize progress:
+- **Backlog** – Unstarted stories and tasks.  
+- **To Do** – Ready to be worked on.  
+- **In Progress** – Currently being developed.  
+- **In Review** – Undergoing code review or testing.  
+- **Done** – Completed work that meets acceptance criteria.
+Team members move issues through these columns as work progresses.
 
-```bash
-git log
-```
+## Accountability
 
-Here is the full recipe:
+- If a member shows no visible progress for two consecutive standups and has not communicated effectively, the team will check in and reassign or assist as needed.  
+- All members are responsible for maintaining a respectful, inclusive, and supportive environment.  
+- Transparency and teamwork are expected from everyone, regardless of role or sprint responsibilities.  
 
-1. **Look at your git logs**: run `git log`. Hit the space bar to scroll through the logs and hit `q` to quit when you're done. Check your username as it shows up in the logs... is it _always_ correct for every log entry and does it match what you see in your grading emails? If so, you're done. If not, continue...
-1. **Figure out your GitHub username**: go to your GitHub settings (https://github.com/settings/profile) and remove anything in the `Name` field, then save the changes. Note your username at the top-left of the page once you save - this is your GitHub username... you knew that.
-1. **Figure out your git username**: run `git config user.name` to see your git username on your local machine - this is your `git` username.
-1. **If your usernames don't match**, then run this: `git config --global user.name "monalisa"`, where `monalisa` is replaced with your GitHub username. Now your usernames match!
+## How to Get Started
 
-## Configure GitHub repository
+1. **Clone** the repository and set up your local environment.  
+2. **Create a new branch** for each feature or fix you’re working on.  
+3. **Commit frequently** with clear messages describing your changes.  
+4. **Push your branch** and open a Pull Request for review.  
+5. **Tag issues** with the appropriate label and milestone before merging.  
+6. **Merge** into `main` only after approval and successful build checks.
 
-GitHub is each team's primary resource for version control, project planning, issue tracking, and project documentation. Each member's contributions within GitHub are tracked and used towards grading.
+By following these guidelines, we ensure MoodSphere continues to grow as a reliable, maintainable, and collaborative project that reflects our shared dedication to mental health awareness and thoughtful software design.
 
-Each team member must understand that their contributions are only visible if they commit work using their own git/GitHub account.
-
-### GitHub repository
-
-GitHub repositories have been created for each team and are in the control of the team. There are several key files that all repositories must have properly set up.
-
-#### README.md
-
-Every project must have a [README.md](./README.md) that automatically renders on the project's main repository page with basic details of the project, including:
-
-- a description of project, including the [Product Vision Statement](https://knowledge.kitchen/content/courses/agile-development-and-devops/scrum/product-vision-statement/)
-- the core team members, including links to their GitHub accounts and any other web presence they have
-- a short history of how the project came to be and information about how to contribute to the project (i.e. a link to the [CONTRIBUTING.md](./CONTRIBUTING.md) document)
-- instructions for building and testing the project (update with that information once the project reaches that stage)
-- links to any additional Markdown documents or web pages that may be relevant reading about the project
-- anything else you think is important to communicate to people viewing the project
-
-#### CONTRIBUTING.md
-
-Each team must collaboratively draft a [CONTRIBUTING.md](./CONTRIBUTING.md) - a Markdown document exclusively dedicated to how others might contribute to this project. This document is essentially a contract agreed-upon by all developers and contributors, and includes at a minimum:
-
-Details on the team's values and process:
-
-- the [Team Norms](https://github.com/nyu-software-engineering/scrum-framework/blob/main/team-norms.md)
-- the Git workflow that the team follows
-- a detailed description of the rules of contributing and any considerations or how and what to contribute
-- instructions for setting up the local development environment in order to work on this project
-- instructions for building and testing the project (update with that information once the project reaches that stage)
-
-This documents allows potential contributors, whether in the open source community or in a private organization, to see the project's rules and processes for contributions. It should be well-formatted with clear headings and subheadings.
-
-GitHub provides a link to this document automatically to any user who creates a Pull Request on this project.
-
-#### .gitignore
-
-Each repository must have a [.gitignore](./.gitignore) file that informs git not to track platform code, 3rd party library code, and other common development artifacts that are not your own code. It is also imperative to not track files that contain sensitive information, such as usernames/passwords to a database, or files containing users' personal information.
-
-Use [this example .gitignore file for Node.js-based web apps](https://gist.github.com/bloombar/1bbca4aafb267920ac220864d99d6c8f) as the baseline for your .gitignore file.
-
-### GitHub Issue labels
-
-Each team must create a set of **labels** for using within GitHub's Issues tracker. Labels allow you to tag an issue in a particular category or context for easy filtering later.
-
-Begin by creating the following labels. Once you begin development, every Issue in GitHub's Issues tracker must be assigned one of these labels:
-
-- `user story` - to be used for all user stories
-- `task` - to be used for all tasks
-- `spike` - to be used for all spikes.
-
-Feel free to create other labels that are useful to your team.
-
-### GitHub Issue milestones
-
-Each team must have a set of Milestones to represent each Sprint within GitHub's Issues tracker:
-
-- `Sprint 0`
-- `Sprint 1`
-- `Sprint 2`
-- `Sprint 3`
-- `Sprint 4`
-
-What to include in each Milestone's settings:
-
-- a description of the big picture idea of what the Sprint is aiming to achieve
-- the due date for the Sprint, as indicated by the due date of the Stakeholder Demos on the course schedule
-
-Once a particular sprint has begun, all issues representing tasks that have been decided to be addressed within that sprint must be assigned to the proper Milestone representing that sprint.
-
-### GitHub task boards
-
-Each team must create a Task Board for each of the four Sprints following [these setup instructions](https://knowledge.kitchen/content/courses/agile-development-and-devops/scrum/github-project-management/).
-
-### Git/GitHub workflow
-
-When in development, teams are expected to follow the [feature branch workflow](https://knowledge.kitchen/content/courses/agile-development-and-devops/slides/feature-branch-workflow/), where all changes are made in branches, peer reviews are done via pull requests, and approved changes are merged into the `main` branch, which is always in a deployable state.
-
-Team members must make these feature branches in the shared team repository, not in a fork or other copy of the repository.
-
-## Prepare to git to work
-
-Each team member must `clone` their team's GitHub repository onto their own local machine and `push` any changes they make back to GitHub at regular inteverals - at least once between Standup meetings.
-
-## Create the initial Product Backlog
-
-Each team must have an initial [Product Backlog](https://knowledge.kitchen/content/courses/agile-development-and-devops/slides/scrum/#46) - a set of User Stories that together define the product requirements - based on their understanding of the project so far. This will evolve as teams work on the project, but try to think through and write User Stories for as many features as you can imagine wanting to include in the project.
-
-Each item in the Product Backlog must be added as an Issue to GitHub's Issue tracker.
-
-View a [video overview of setting up a Product Backlog on GitHub](https://youtu.be/m8ZxTHSKSKE).
-
-Make sure you understand [how GitHub's Issue tracker works](https://knowledge.kitchen/content/courses/agile-development-and-devops/scrum/github-issues/) and attach the `user-story` label to all Issues that represent User Stories.
