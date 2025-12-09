@@ -1,0 +1,98 @@
+.footer {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  padding: 15px 0;
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  border-top: 3px solid transparent;
+  border-image: linear-gradient(90deg, #a8edea 0%, #fed6e3 50%, #a8edea 100%);
+  border-image-slice: 1;
+  box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+}
+
+.footer-link {
+  flex: 1;
+  text-decoration: none;
+  color: #4a5568;
+  color: #333;
+  flex: 1;
+  text-align: center;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.footer-link::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 60%;
+  height: 3px;
+  background: linear-gradient(90deg, #a8edea 0%, #fed6e3 100%);
+  border-radius: 2px;
+  transition: transform 0.3s ease;
+}
+
+.footer-link:hover::before {
+  transform: translateX(-50%) scaleX(1);
+}
+
+.footer-item {
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px;
+  transition: color 0.2s;
+  letter-spacing: 0.3px;
+}
+
+.footer-link:hover .footer-item {
+  color: #4db8c4;
+  transform: translateY(-2px);
+}
+
+.footer-link:active .footer-item {
+  transform: translateY(0);
+}
+
+.logo-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  /* Remove padding to allow max size */
+  transform: none;
+  /* Reset position to sit inside footer */
+  background: white;
+  border-radius: 50%;
+  /* Keep circular crop */
+  box-shadow: none;
+  /* Remove shadow as it's flat now */
+  width: 64px;
+  /* Fit within 70px footer */
+  height: 64px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.footer-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Fill the container */
+  transform: scale(1.4);
+  /* Zoom in significantly to fill the circle */
+  transition: transform 0.2s;
+}
+
+.footer-link:hover .footer-logo {
+  transform: scale(1.5);
+}

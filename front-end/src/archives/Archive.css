@@ -1,0 +1,289 @@
+.archive-title {
+  margin: 0 0 10px 0;
+  color: #2d3748;
+  font-size: 28px;
+  font-weight: 700;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+.record-list {
+  width: 100%;
+  margin: 20px auto;
+  padding: 10px 0;
+  /* Reduced side padding to prevent overflow if box-sizing isn't enough, but box-sizing is key */
+  box-sizing: border-box;
+}
+
+.record-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  padding: 12px 15px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  border-left: 4px solid #5cc4d1;
+  background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+}
+
+.record-row-goal-notreached {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  padding: 12px 15px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  border-left: 4px solid #5cc4d1;
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+}
+
+.record-row-goal-exceeded {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  padding: 12px 15px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  border-left: 4px solid #5cc4d1;
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+}
+
+.date-link {
+  flex: 2;
+  text-decoration: none;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 10px 24px;
+  color: #4db8c4;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.date-link:hover {
+  color: #6fa3ef;
+}
+
+.date-item {
+  font-size: 14px;
+  padding: 10px;
+  font-weight: 500;
+  color: #333;
+}
+
+.record-status {
+  flex: 3;
+  text-align: center;
+  padding-left: 20px;
+  font-weight: 500;
+}
+
+.nutrition-record {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 20px;
+}
+
+.food-details {
+  margin-top: 20px;
+  margin-bottom: 20px;
+  width: 100%;
+  max-width: 100%;
+  margin: 40px auto;
+  padding: 20px;
+  box-sizing: border-box;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  border-left: 4px solid #5cc4d1;
+  background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+  overflow-x: auto;
+}
+
+.food-details p {
+  font-size: 1.2rem;
+  font-weight: bold;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 10px;
+  text-align: center;
+}
+
+.food-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 10px 5px;
+  align-items: left;
+  text-align: center;
+}
+
+.food-row span {
+  font-size: 0.9rem;
+  color: black;
+}
+
+.food-name {
+  font-weight: bold;
+  color: #000;
+  min-width: 120px;
+}
+
+.food-gram {
+  text-align: center;
+}
+
+.status-pie {
+  width: 250px;
+  height: 400px;
+  margin: auto;
+}
+
+.food-table {
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 8px;
+  overflow: hidden;
+  table-layout: auto;
+  box-sizing: border-box;
+}
+
+.food-table thead {
+  background: rgba(92, 196, 209, 0.3);
+}
+
+.food-table th {
+  padding: 12px 8px;
+  text-align: center;
+  font-weight: 600;
+  color: #2d3748;
+  font-size: 0.95rem;
+  border-bottom: 2px solid rgba(92, 196, 209, 0.5);
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.food-table th:nth-child(1) {
+  width: 35%;
+  min-width: 120px;
+}
+
+.food-table th:nth-child(2),
+.food-table th:nth-child(3),
+.food-table th:nth-child(4) {
+  width: 21.67%;
+  min-width: 70px;
+}
+
+.food-table td {
+  padding: 10px 8px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #333;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.food-table tbody tr:hover {
+  background: rgba(168, 237, 234, 0.3);
+  transition: background 0.2s ease;
+}
+
+.food-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.food-table .food-name {
+  font-weight: bold;
+  color: #000;
+  text-align: center;
+  max-width: 250px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.food-table .food-protein,
+.food-table .food-carbs,
+.food-table .food-fat {
+  text-align: center;
+}
+
+/* ================= Popup ================= */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, .45);
+  z-index: var(--overlay-z);
+  backdrop-filter: saturate(120%) blur(3px);
+}
+
+.popup-card {
+  position: relative;
+  width: min(92vw, 430px);
+  background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+  border-radius: 20px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .28);
+  padding: 24px 28px;
+  z-index: var(--popup-z);
+  text-align: center;
+  display: flex;
+  justify-content: flex-end;
+  background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+}
+
+.popup-card .h3{
+  text-align: left;
+}
+
+.popup-actions {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  width: 100%;
+}
+
+.popup-btn {
+  padding: 10px 10px;
+  border-radius: 25px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: opacity 0.2s;
+  color: #4db8c4;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+/* ================= Small screens ================= */
+@media (max-width:520px) {
+
+  .sheet,
+  .list {
+    width: 92%;
+  }
+
+  .floating-btn {
+    right: 12px;
+  }
+
+}
