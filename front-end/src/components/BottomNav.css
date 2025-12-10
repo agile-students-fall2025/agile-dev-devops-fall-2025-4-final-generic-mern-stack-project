@@ -1,0 +1,25 @@
+.bottom-nav {
+  height: 64px;
+  background: #c8a979;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  justify-items: center;
+  border-top: 1px solid #d9d9d9;
+  border: 1
+}
+
+.bottom-nav-item {
+  font-size: 12px;
+  text-align: center;
+  font-weight: 600;
+  color: #222;
+  text-decoration: none;
+  border-radius: 10px;
+  padding: 6px 8px;
+  transition: background 0.2s ease;
+}
+
+.bottom-nav-item.active {
+  background: #a7a7a7;
+}
