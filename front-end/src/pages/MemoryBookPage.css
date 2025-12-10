@@ -1,0 +1,352 @@
+.search-container {
+	padding: 0 16px 36px 16px;
+	animation: slideDown 0.3s ease-out 0.1s both;
+}
+
+@keyframes slideDown {
+	from {
+		opacity: 0;
+		transform: translateY(-10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.search-input {
+	width: 100%;
+	padding: 14px 18px;
+	border-radius: 12px;
+	font-size: 16px;
+	font-family:
+		system-ui,
+		-apple-system,
+		sans-serif;
+	box-sizing: border-box;
+	background: rgba(255, 255, 255, 0.9);
+	backdrop-filter: blur(8px);
+	transition:
+		box-shadow 0.2s ease,
+		background-color 0.2s ease;
+}
+
+.search-input:focus {
+	background: rgba(255, 255, 255, 1);
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.search-input::placeholder {
+	color: #999;
+}
+
+.memory-container {
+	max-width: 400px;
+	font-family:
+		system-ui,
+		-apple-system,
+		sans-serif;
+	box-sizing: border-box;
+	position: relative;
+	min-height: 100vh;
+	animation: fadeIn 0.4s ease-out;
+}
+
+.memory-header {
+	font-size: 24px;
+	font-weight: 700;
+	text-align: center;
+	margin-bottom: 16px;
+}
+
+.memory-divider {
+	border: 1px solid var(--color-primary);
+	margin-bottom: 24px;
+}
+
+.memory-empty {
+	text-align: center;
+	color: #666;
+	font-size: 16px;
+	margin: 120px 16px 0 16px;
+}
+
+.memory-list {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	padding: 0 16px 200px 16px;
+}
+
+.memory-card {
+	position: relative;
+	background: rgba(255, 255, 255, 0.85);
+	backdrop-filter: blur(8px);
+	border: 2px solid var(--color-primary);
+	border-radius: 16px;
+	padding: 16px;
+	margin-bottom: 16px;
+	transition:
+		transform 0.3s ease,
+		box-shadow 0.3s ease;
+	animation: cardSlideIn 0.4s ease-out both;
+}
+
+@keyframes cardSlideIn {
+	from {
+		opacity: 0;
+		transform: translateY(20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.memory-card:nth-child(1) {
+	animation-delay: 0.1s;
+}
+.memory-card:nth-child(2) {
+	animation-delay: 0.15s;
+}
+.memory-card:nth-child(3) {
+	animation-delay: 0.2s;
+}
+.memory-card:nth-child(4) {
+	animation-delay: 0.25s;
+}
+.memory-card:nth-child(5) {
+	animation-delay: 0.3s;
+}
+
+.memory-card-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 12px;
+	margin-top: 10px;
+}
+
+.memory-title {
+	font-size: 18px;
+	font-weight: 700;
+	margin-bottom: 4px;
+}
+
+.memory-date {
+	font-size: 14px;
+	color: #666;
+	font-weight: 500;
+}
+
+/* Star Rating Display */
+.star-rating-display {
+	display: flex;
+	gap: 2px;
+	margin-top: 4px;
+}
+
+.star-filled {
+	color: #fbbf24;
+}
+
+.star-empty {
+	color: #d1d5db;
+}
+
+/* Comment Section */
+.memory-comment {
+	margin-top: 12px;
+	padding: 12px;
+	background: rgba(249, 250, 251, 0.8);
+	border-radius: 8px;
+	border-left: 3px solid var(--color-primary);
+}
+
+.comment-label {
+	font-size: 12px;
+	font-weight: 600;
+	color: #666;
+	margin: 0 0 4px 0;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+
+.comment-text {
+	font-size: 14px;
+	color: #333;
+	margin: 0;
+	line-height: 1.5;
+	word-wrap: break-word;
+}
+
+.more-photos-btn {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	font-size: 14px;
+	font-weight: 600;
+	background: linear-gradient(135deg, rgba(74, 85, 104, 0.15) 0%, rgba(160, 174, 192, 0.2) 100%);
+	border: 2px solid var(--color-primary);
+	cursor: pointer;
+	color: var(--color-primary);
+	transition:
+		transform 0.2s ease,
+		background-color 0.2s ease;
+}
+
+.more-photos-btn:active {
+	transform: scale(0.95);
+	background: var(--color-accent);
+}
+
+.memory-photo-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr); /* 2 per row */
+	gap: 8px;
+	width: 100%;
+}
+
+.photo-item {
+	aspect-ratio: 1 / 1; /* perfect square */
+	border-radius: 12px;
+	overflow: hidden;
+	cursor: pointer;
+	background: linear-gradient(135deg, rgba(74, 85, 104, 0.1) 0%, rgba(160, 174, 192, 0.15) 100%);
+	width: 100%; /* takes the size from the grid cell */
+	height: auto;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	transition:
+		transform 0.2s ease,
+		box-shadow 0.2s ease;
+}
+
+.photo-item:active {
+	transform: scale(0.95);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.photo-item img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* Floating + button */
+.add-memory-btn {
+	position: fixed;
+	bottom: 100px;
+	right: 24px;
+	width: 60px;
+	height: 60px;
+	border-radius: 50%;
+	border: none;
+	background: linear-gradient(135deg, var(--color-primary) 0%, #5a6778 100%);
+	color: #fff;
+	font-size: 28px;
+	font-weight: 600;
+	cursor: pointer;
+	box-shadow: 0 4px 20px rgba(74, 85, 104, 0.35);
+	z-index: 1000;
+	transition:
+		transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+		box-shadow 0.25s ease;
+	animation: fabPulse 2s ease-in-out infinite;
+}
+
+@keyframes fabPulse {
+	0%,
+	100% {
+		box-shadow: 0 4px 20px rgba(74, 85, 104, 0.35);
+	}
+	50% {
+		box-shadow: 0 6px 28px rgba(74, 85, 104, 0.45);
+	}
+}
+
+.add-memory-btn:active {
+	transform: scale(0.92);
+	box-shadow: 0 2px 12px rgba(74, 85, 104, 0.3);
+}
+
+.add-memory-btn:focus {
+	outline: 3px solid var(--color-accent);
+	outline-offset: 3px;
+}
+
+.memory-actions {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	margin-top: 12px;
+}
+
+.memory-actions .Button {
+	flex: 1;
+	font-size: 14px;
+	padding: 12px;
+}
+
+.memory-actions-icons {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	display: flex;
+	gap: 8px;
+}
+
+.icon {
+	cursor: pointer;
+	transition:
+		transform 0.2s ease,
+		color 0.2s ease;
+	padding: 4px;
+	border-radius: 8px;
+	background: rgba(255, 255, 255, 0.8);
+}
+
+.icon:active {
+	transform: scale(1.15);
+}
+
+.edit-icon {
+	color: var(--color-primary);
+}
+
+.delete-icon {
+	color: #dc2626;
+}
+
+/* Memory Footer for Comments Button */
+.memory-footer {
+	margin-top: 12px;
+	padding-top: 12px;
+	border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.comments-btn {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	background: none;
+	border: none;
+	cursor: pointer;
+	color: #666;
+	font-size: 14px;
+	font-weight: 500;
+	padding: 6px 12px;
+	border-radius: 8px;
+	transition: background-color 0.2s ease, color 0.2s ease;
+	font-family: system-ui, -apple-system, sans-serif;
+}
+
+.comments-btn:hover {
+	background: rgba(0, 0, 0, 0.05);
+	color: var(--color-primary);
+}
+
+.comments-btn:active {
+	transform: scale(0.98);
+}
