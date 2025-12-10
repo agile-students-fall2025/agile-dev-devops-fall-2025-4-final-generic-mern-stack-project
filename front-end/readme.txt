@@ -1,4 +1,14 @@
-The front-end of your project will live in this directory by the end of Sprint 1.
+Site Map from HOME:  
+HOME
+|___ TickerPicker (Screener)
+|___ Watchlist 
+|___ Profile
 
-If using a setup tool such as create-react-app to begin the front-end, you may want to delete this directory and then have create-react-app recreate it for you.
+---
+
+Example flow:
+
+```js
+// src/pages/StockPage.jsx
+fetch("/api/stocks/AAPL");
 
