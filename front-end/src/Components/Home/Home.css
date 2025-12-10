@@ -1,0 +1,249 @@
+.home-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #333;
+  font-family: "Arial", sans-serif;
+  padding-bottom: 72px;
+}
+
+.dark-mode .home-container {
+  color: #ffffff;
+}
+
+.header {
+  background: #ddd;
+  padding: 1rem;
+  align-items: left;
+  font-weight: bold;
+}
+
+.dark-mode .header {
+  background: var(--color-secondary);
+  color: var(--color-text);
+}
+
+.logo-img {
+  width: 50px;
+}
+
+.app-name {
+  font-weight: 600;
+  font-size: 1.8rem;
+  color: var(--color-dark);
+}
+
+.dark-mode .app-name {
+  color: var(--color-text);
+}
+
+.content {
+  flex-grow: 1;
+  padding: 1rem;
+  text-align: center;
+}
+
+.date {
+  font-weight: normal;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.dark-mode .date {
+  color: #ffffff;
+}
+
+.calorie-circle {
+  position: relative;
+  margin: 2rem auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.circle-wrapper {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.progress-ring-background {
+  transition: stroke 0.3s ease;
+}
+
+.progress-ring-progress {
+  transition: stroke-dashoffset 0.5s ease;
+}
+
+.dark-mode .progress-ring-background {
+  stroke: #444;
+}
+
+.circle-text {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: #333;
+}
+
+.dark-mode .circle-text {
+  color: #ffffff;
+}
+
+.kcal {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #333;
+}
+
+.dark-mode .kcal {
+  color: #ffffff;
+}
+
+.home-container .macros {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 2rem 0;
+}
+
+.home-container .macro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1 1 0;
+  min-width: 0;
+  color: #333;
+}
+
+.dark-mode .home-container .macro {
+  color: #ffffff;
+}
+
+.dark-mode .home-container .macro p {
+  color: #ffffff;
+}
+
+.macro-ring-wrapper {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.macro-progress-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.macro-ring-background {
+  transition: stroke 0.3s ease;
+}
+
+.macro-ring-progress {
+  transition: stroke-dashoffset 0.5s ease;
+}
+
+.macro-circle-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #333;
+  z-index: 1;
+  text-align: center;
+  line-height: 1;
+}
+
+.dark-mode .macro-circle-text {
+  color: #ffffff;
+}
+
+.dark-mode .macro-ring-background {
+  stroke: #444;
+}
+
+.macro-info {
+  text-align: center;
+  margin: 1rem 0;
+  padding: 0.5rem;
+}
+
+.macro-info-text {
+  font-size: 0.75rem;
+  color: #666;
+  margin: 0;
+  font-style: italic;
+}
+
+.dark-mode .macro-info-text {
+  color: #aaa;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-content: center;
+  color: #333;
+}
+
+.dark-mode .section-header {
+  color: #ffffff;
+}
+
+.dark-mode .section-header h3 {
+  color: #ffffff;
+}
+
+.dark-mode .section-header .icon {
+  color: #ffffff;
+}
+
+.add-btn {
+  display: block;
+  width: 30%;
+  margin: 1rem auto;
+  background: #f48b14;
+  border: none;
+  padding: 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 15px;
+}
+
+.navbar {
+  background: #ddd;
+  display: flex;
+  justify-content: space-around;
+  padding: 0.6rem 0;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.icon {
+  font-size: 1.8rem;
+}
