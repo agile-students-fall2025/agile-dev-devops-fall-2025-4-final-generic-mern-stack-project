@@ -1,0 +1,209 @@
+/* Tailwind-based global styles with custom classes */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  /* Layout containers */
+  .container { 
+    @apply max-w-[1200px] mx-auto px-6; 
+  }
+  
+  .container.narrow { 
+    @apply max-w-[820px]; 
+  }
+  
+  .page { 
+    @apply min-h-screen box-border; 
+  }
+  
+  .page-header { 
+    @apply flex justify-between items-center mb-4; 
+  }
+  
+  .page-title { 
+    @apply m-0 mb-4 text-[28px]; 
+  }
+  
+  .breadcrumb { 
+    @apply text-sm text-[#666] flex gap-2 items-center mb-3; 
+  }
+
+  /* Grid layouts */
+  .grid-2col { 
+    @apply grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-6; 
+  }
+
+  /* Cards & media */
+  .card { 
+    @apply bg-white border border-[#e6e6e6] rounded-app p-[18px] shadow-[0_1px_3px_rgba(0,0,0,.04)] dark:bg-transparent dark:border-[#2e2e2e]; 
+  }
+  
+  .media { 
+    @apply w-full h-auto rounded-lg object-cover; 
+  }
+  
+  .meta-row { 
+    @apply grid grid-cols-2 gap-3 mt-3; 
+  }
+  
+  .meta-label { 
+    @apply text-[#666] mr-1.5; 
+  }
+  
+  .muted { 
+    @apply text-[#888] text-[13px]; 
+  }
+  
+  .center { 
+    @apply text-center; 
+  }
+
+  /* Form elements */
+  .form { 
+    @apply grid gap-2.5; 
+  }
+  
+  .form-label { 
+    @apply font-semibold mt-1.5; 
+  }
+  
+  .input, .textarea {
+    @apply w-full py-3 px-3.5 border border-[#d0d0d0] rounded-lg text-base;
+    @apply focus:outline-none focus:border-primary focus:shadow-[0_0_0_3px_rgba(25,118,210,0.1)];
+    @apply dark:bg-[#2b2b2b] dark:text-white dark:border-[#444];
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  
+  .form-spacer { 
+    @apply h-2; 
+  }
+  
+  .form-actions { 
+    @apply flex gap-3 items-center mt-2.5; 
+  }
+  
+  .wide { 
+    @apply w-full; 
+  }
+
+  /* Search Input */
+  .search-input {
+    @apply w-[95%] max-w-[700px] py-3 px-4 border border-[#e0e0e0] rounded-app text-base;
+    @apply bg-white box-border transition-all duration-200 shadow-[0_2px_4px_rgba(0,0,0,0.05)];
+    @apply focus:outline-none focus:border-primary focus:shadow-[0_2px_8px_rgba(25,118,210,0.2)];
+    @apply placeholder:text-[#888];
+    @apply dark:bg-[#2b2b2b] dark:text-white dark:border-[#444] dark:placeholder:text-[#aaa];
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply appearance-none bg-[#f8f8f8] text-[#333] border border-[#e0e0e0];
+    @apply rounded-app py-3 px-6 text-base font-semibold cursor-pointer no-underline;
+    @apply inline-flex items-center justify-center transition-all duration-200;
+    @apply hover:bg-[#e9e9e9] hover:-translate-y-0.5 active:translate-y-0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  
+  .dark .btn {
+    @apply bg-[#2b2b2b] text-white border-[#444];
+  }
+  
+  .dark .btn:hover {
+    @apply bg-[#3a3a3a];
+  }
+
+  .btn-primary {
+    @apply bg-primary text-white border-primary shadow-[0_2px_8px_rgba(25,118,210,0.2)];
+    @apply hover:bg-primary-hover hover:shadow-[0_4px_12px_rgba(25,118,210,0.3)];
+  }
+  
+  .dark .btn-primary {
+    @apply bg-primary text-white border-primary;
+  }
+  
+  .dark .btn-primary:hover {
+    @apply bg-primary-hover;
+  }
+  
+  .btn:disabled,
+  .btn-primary:disabled {
+    @apply opacity-60 cursor-not-allowed;
+    transform: none !important;
+  }
+  
+  .btn-primary:disabled {
+    @apply bg-primary border-primary;
+  }
+
+  .btn-danger {
+    @apply bg-transparent text-danger border-danger;
+    @apply hover:bg-[#ffecec] hover:text-danger-hover;
+  }
+
+  /* Form inputs (text, email, password) */
+  .form-input {
+    @apply w-full py-3 px-4 border border-[#ddd] rounded-app text-base outline-none;
+    @apply transition-all shadow-[0_1px_3px_rgba(0,0,0,0.05)] box-border;
+    @apply appearance-none bg-white;
+    @apply focus:border-primary focus:shadow-[0_2px_8px_rgba(25,118,210,0.15)];
+    @apply dark:bg-[#2b2b2b] dark:text-white dark:border-[#444];
+  }
+
+  /* Textarea */
+  textarea.form-input {
+    @apply resize-y min-h-[100px];
+    font-family: inherit;
+  }
+
+  /* Select/dropdown */
+  select.form-input {
+    @apply cursor-pointer;
+  }
+
+  .pill {
+    @apply inline-block bg-[#e9e9e9] rounded-app py-2.5 px-4 font-semibold;
+    @apply dark:brightness-90 dark:border dark:border-white/15;
+  }
+}
+
+/* Legacy CSS class names for backwards compatibility during migration */
+.App {
+  text-align: match-parent;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

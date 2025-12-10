@@ -1,0 +1,220 @@
+* { box-sizing: border-box; }
+
+.messages-page {
+	display: flex;
+	flex-direction: column;
+	height: 100vh;
+	background: #f7f7f9;
+}
+
+.messages-header {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	padding: 10px 14px;
+	min-height: 48px;
+	background: #fff;
+	border-bottom: 1px solid #ececec;
+	z-index: 5;
+}
+
+.messages-header .back-btn {
+	background: transparent;
+	border: none;
+	font-size: 20px;
+	color: #333;
+	border-radius: 50%;
+	padding: 6px;
+	min-width: 36px;
+	min-height: 36px;
+	cursor: pointer;
+	transition: background 0.2s ease;
+	margin-right: 8px;
+}
+
+.messages-header .back-btn:hover {
+	background: #f0f0f0;
+}
+
+.messages-header .title {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 600;
+}
+
+.messages-list {
+	flex: 1;
+	overflow-y: auto;
+	padding: 12px;
+	display: flex;
+	flex-direction: column;
+}
+
+.messages-empty {
+	color: #666;
+	text-align: center;
+	padding: 24px 0;
+	align-self: center;
+}
+
+.message-item {
+	display: flex;
+	align-items: flex-end;
+	margin: 8px 0;
+	gap: 8px;
+}
+
+.message-item.theirs {
+	justify-content: flex-start;
+}
+
+.message-item.mine {
+	justify-content: flex-end;
+}
+
+.message-item .avatar {
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	flex-shrink: 0;
+}
+
+.message-item .bubble {
+	max-width: 60%;
+	padding: 8px 12px;
+	border-radius: 12px;
+	background: #e0e5e6;
+	box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+}
+
+.message-item.mine .bubble {
+	background: #81b3e7;
+	color: #fff;
+}
+
+.message-item .content {
+	white-space: pre-wrap;
+	word-break: break-word;
+	font-size: 14px;
+	margin: 0;
+}
+
+.message-item .meta {
+	margin-top: 4px;
+	font-size: 11px;
+	color: #999;
+	text-align: right;
+}
+
+.message-item.mine .meta {
+	color: rgba(255,255,255,0.7);
+}
+
+.composer {
+	display: flex;
+	gap: 8px;
+	padding: 10px;
+	background: #fff;
+	border-top: 1px solid #ececec;
+}
+
+.composer input {
+	flex: 1;
+	border: 1px solid #ccc;
+	border-radius: 18px;
+	padding: 10px 16px;
+	font-size: 14px;
+	outline: none;
+	transition: border-color 0.2s;
+}
+
+.composer input:focus {
+	border-color: #0077ff;
+}
+
+.composer button {
+	background: #0077ff;
+	color: #fff;
+	border: none;
+	border-radius: 50%;
+	width: 36px;
+	height: 36px;
+	font-size: 16px;
+	cursor: pointer;
+	transition: background 0.2s;
+	flex-shrink: 0;
+}
+
+.composer button:hover {
+	background: #0056cc;
+}
+
+/* Button blue color consistency */
+.EditProfileButton, .AccountSettingsButton, .SavedSkillsButton, .SkillCard, .UploadButton, .SaveButton {
+  background: #1976d2;
+  color: #fff;
+  border: none;
+}
+.EditProfileButton:hover, .AccountSettingsButton:hover, .SavedSkillsButton:hover, .SkillCard:hover, .UploadButton:hover, .SaveButton:hover {
+  background: #1565c0;
+  color: #fff;
+}
+/* Dark mode: same blue for buttons */
+body.dark-mode .EditProfileButton,
+body.dark-mode .AccountSettingsButton,
+body.dark-mode .SavedSkillsButton,
+body.dark-mode .SkillCard,
+body.dark-mode .UploadButton,
+body.dark-mode .SaveButton {
+  background: #1976d2 !important;
+  color: #fff !important;
+  border: none !important;
+}
+body.dark-mode .EditProfileButton:hover,
+body.dark-mode .AccountSettingsButton:hover,
+body.dark-mode .SavedSkillsButton:hover,
+body.dark-mode .SkillCard:hover,
+body.dark-mode .UploadButton:hover,
+body.dark-mode .SaveButton:hover {
+  background: #1565c0 !important;
+  color: #fff !important;
+}
+
+/* Dark mode */
+body.dark-mode .messages-page {
+	background: #121212;
+}
+body.dark-mode .messages-header {
+	background: #121212;
+	border-bottom: 1px solid #2c2c2c;
+	color: #fff;
+}
+body.dark-mode .messages-header .title {
+	color: #fff;
+}
+body.dark-mode .messages-header .back-btn {
+	color: #fff;
+}
+body.dark-mode .messages-header .back-btn:hover {
+	background: #2b2b2b;
+}
+body.dark-mode .message-item .bubble {
+	background: #2b2b2b;
+	color: #eaeaea;
+}
+body.dark-mode .message-item.mine .bubble {
+	background: #4dabf7;
+	color: #fff;
+}
+body.dark-mode .composer {
+	background: #121212;
+	border-top: 1px solid #2c2c2c;
+}
+body.dark-mode .composer input {
+	background: #2b2b2b;
+	color: #fff;
+	border: 1px solid #444;
+}
+body.dark-mode .composer input::placeholder {
+	color: #aaa;
+}
