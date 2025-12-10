@@ -1,0 +1,214 @@
+/* === Container === */
+.onboarding-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 90vh;
+  background: #f8f9fa;
+  padding: 1rem;
+}
+
+/* === Form Card === */
+.onboarding-form {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 2rem 1.5rem;
+  width: 100%;
+  max-width: 400px;
+  animation: fadeIn 0.3s ease-in-out;
+  text-align: center; /* centers text and buttons */
+}
+
+/* === Step Layout === */
+.onboarding-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* center contents */
+  justify-content: center;
+  text-align: center;
+  gap: 1rem;
+}
+
+/* === Input & Select === */
+.onboarding-form input,
+.onboarding-form select {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  width: 100%;
+  text-align: center;
+}
+
+/* === Buttons === */
+.onboarding-form button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.onboarding-form button[type="button"] {
+  background: #eee;
+  color: #333;
+}
+
+.onboarding-form button[type="submit"],
+.onboarding-form button[type="button"]:last-child {
+  background: #007bff;
+  color: white;
+}
+
+/* === Skill Selection Layout === */
+.skill-selector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.skill-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  max-width: 350px;
+}
+
+.skill-option {
+  background: #f2f3f5;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #222;
+}
+
+.skill-option.selected {
+  background: #007bff;
+  color: #fff;
+}
+
+/* === Simple Fade Animation === */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* === Dark Mode === */
+body.dark-mode .onboarding-container {
+  background: #1a1a1a !important;
+}
+
+body.dark-mode .onboarding-form {
+  background: #2b2b2b !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5) !important;
+  color: #ffffff !important;
+}
+
+body.dark-mode .onboarding-step {
+  background: transparent !important;
+  color: #ffffff !important;
+}
+
+body.dark-mode .onboarding-form h1,
+body.dark-mode .onboarding-step h1 {
+  color: #ffffff !important;
+}
+
+body.dark-mode .onboarding-form h2,
+body.dark-mode .onboarding-step h2 {
+  color: #e0e0e0 !important;
+}
+
+body.dark-mode .onboarding-form p,
+body.dark-mode .onboarding-step p,
+body.dark-mode .onboarding-form label,
+body.dark-mode .onboarding-step label {
+  color: #e0e0e0 !important;
+}
+
+body.dark-mode .onboarding-form input,
+body.dark-mode .onboarding-form select {
+  background: #1a1a1a !important;
+  color: #ffffff !important;
+  border: 1px solid #444 !important;
+}
+
+body.dark-mode .onboarding-form input:focus,
+body.dark-mode .onboarding-form select:focus {
+  border-color: #4dabf7 !important;
+  outline: none !important;
+}
+
+body.dark-mode .onboarding-form button[type="button"] {
+  background: #333 !important;
+  color: #f1f1f1 !important;
+}
+
+body.dark-mode .onboarding-form button[type="button"]:hover {
+  background: #444 !important;
+}
+
+body.dark-mode .onboarding-form button[type="submit"],
+body.dark-mode .onboarding-form button[type="button"]:last-child {
+  background: var(--primary-color, #1976d2) !important;
+  color: white !important;
+}
+
+body.dark-mode .onboarding-form button[type="submit"]:hover,
+body.dark-mode .onboarding-form button[type="button"]:last-child:hover {
+  background: var(--primary-hover, #1565c0) !important;
+}
+
+body.dark-mode .skill-option {
+  background: #1a1a1a !important;
+  color: #f1f1f1 !important;
+  border: 1px solid #444 !important;
+}
+
+body.dark-mode .skill-option.selected {
+  background: var(--primary-color, #1976d2) !important;
+  color: #ffffff !important;
+  border-color: var(--primary-color, #1976d2) !important;
+}
+
+body.dark-mode .skill-option:hover {
+  background: #333 !important;
+}
+
+/* === OnBoarding specific utilities === */
+.form-network-error {
+  color: #d9534f;
+  font-size: 0.9rem;
+  margin-bottom: 0.6rem;
+}
+
+.status-row {
+  margin-top: 8px;
+  font-size: 0.9rem;
+}
+.status-muted { color: #666; }
+.status-danger { color: #d9534f; }
+.status-success { color: #28a745; }
+
+.field-error {
+  color: #d9534f;
+  margin-top: 8px;
+  font-size: 0.9rem;
+}
+
+.button-row {
+  margin-top: 12px;
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+}
+.button-row button { flex: 1; width: auto; }
+
+.photo-preview { margin-top: 12px; width: 120px; height: 120px; object-fit: cover; border-radius: 8px; }
+.upload-progress { margin-top: 8px; }
