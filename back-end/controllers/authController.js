@@ -30,7 +30,6 @@ const sendAuthResponse = (req, res, user, message = 'Authentication successful')
     path: '/', // Explicitly set path
   };
 
-  console.log('Setting JWT cookie with options:', cookieOptions);
   res.cookie('jwt', token, cookieOptions);
 
   return res.status(200).json({
@@ -136,7 +135,6 @@ exports.signup = async (req, res) => {
       path: '/',
     };
 
-    console.log('Setting JWT cookie on signup with options:', cookieOptions);
     res.cookie('jwt', token, cookieOptions);
 
     return res.status(201).json({
@@ -217,8 +215,6 @@ exports.logout = (req, res) => {
     sameSite: 'lax',
     path: '/',
   });
-
-  console.log('JWT cookie cleared on logout');
   
   return res.status(200).json({
     success: true,

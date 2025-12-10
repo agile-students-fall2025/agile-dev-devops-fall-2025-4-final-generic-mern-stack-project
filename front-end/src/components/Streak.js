@@ -35,8 +35,6 @@ function Streak({ onClose }) {
         throw new Error(errorBody.message || 'Failed to share streak');
       }
 
-      console.log('Streak message submitted:', streakMessage);
-
       if (typeof onClose === 'function') {
         onClose();
       }

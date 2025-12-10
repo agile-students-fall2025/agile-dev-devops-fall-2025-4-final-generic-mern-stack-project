@@ -28,11 +28,6 @@ exports.logActivity = async (req, res) => {
 
     await activity.save();
 
-    console.log('Activity saved to database:', {
-      activityType,
-      timeSpent,
-      imageName: imageName || null,
-      imageType: imageType || null
     });
 
     res.status(200).json({
