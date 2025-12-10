@@ -1,0 +1,9 @@
+[
+    {
+      "id": "1",
+      "email": "existing@test.com",
+      "passwordHash": "$2b$10$XsNUVoXTSTipNKyyZndFbO.sC8hZhADfy9/HQikQVrMSeuXybRaaG", 
+      "name": "Existing User"
+    }
+  ]
+  
