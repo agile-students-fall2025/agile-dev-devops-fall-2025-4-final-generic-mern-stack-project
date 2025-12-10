@@ -1,19 +1,79 @@
-# Project Repository
+[![Tests](https://github.com/agile-students-fall2025/4-final-random_unkinger/actions/workflows/ci.yml/badge.svg)](https://github.com/agile-students-fall2025/4-final-random_unkinger/actions/workflows/ci.yml/)
+[![Deployment](https://github.com/agile-students-fall2025/4-final-random_unkinger/actions/workflows/cd.yml/badge.svg)](https://github.com/agile-students-fall2025/4-final-random_unkinger/actions/workflows/cd.yml/)
 
-This repository will be used for team projects.
+# NutriLens
 
-Several sets of instructions are included in this repository. They should each be treated as separate assignments with their own due dates and sets of requirements.
 
-1. See the [App Map & Wireframes](instructions-0a-app-map-wireframes.md) and [Prototyping](./instructions-0b-prototyping.md) instructions for the requirements of the initial user experience design of the app.
+## Project Vision Statement
+To create an engaging, accessible, and intelligent healthy-eating app that helps users understand what they eat, build better habits, and track their food and activity in one place.
+Through a balance of education, visual design, and simple tracking tools, the app empowers users to make mindful choices and sustain healthier lifestyles.
 
-1. Delete the contents of this file and replace with the contents of a proper README.md, as described in the [project setup instructions](./instructions-0c-project-setup.md)
+## Project Description
+Between packed schedules and endless food choices, staying healthy often falls to the bottom of our list. *Nutrilens* helps users build better habits by tracking meals and activities, scanning foods for quick insights, and offering simple nutrition tips that make healthy living approachable.
 
-1. See the [Sprint Planning instructions](instructions-0d-sprint-planning.md) for the requirements of Sprint Planning for each Sprint.
+## Team Members
+Sprint 0 Roles:
+- [Jiaying Chen](https://github.com/jiaying0412)
+- [Kazi Hossain](https://github.com/kazisean)
+- [Lanxi Lin](https://github.com/player1notfound)
+- [Maya Felix](https://github.com/mxf4596)
+- [Pranathi Chinthalapani](https://github.com/PranathiChin)
 
-1. See the [Front-End Development instructions](./instructions-1-front-end.md) for the requirements of the initial Front-End Development.
+## Project History
+NutriLens came to be through the Agile Software Development & DevOps class for Fall 2025. Our team completed a project proposal to work on for the entire semester, the outcome of that being NutriLens. We were inspired by how complicated nutrition apps can be — endless numbers, confusing data, and cluttered interfaces that make eating healthy feel like work. We wanted to design something that felt different: a playful, intelligent companion that makes food tracking simple, educational, and even fun.
 
-1. See the [Back-End Development instructions](./instructions-2-back-end.md) for the requirements of the initial Back-End Development.
+## How to Run with Docker Compose
 
-1. See the [Database Integration instructions](./instructions-3-database.md) for the requirements of integrating a database into the back-end.
+To run the application using Docker Compose, follow these steps:
 
-1. See the [Deployment instructions](./instructions-4-deployment.md) for the requirements of deploying an app.
+1.  **Clone the repository:**
+    ```bash
+    git clone https://raw.githubusercontent.com/swe-students-fall2025/5-final-sudo/
+    cd 4-final-random_unkinger
+    ```
+
+2.  **Build and start the containers:**
+    ```bash
+    docker-compose up -d --build
+    ```
+    The application will be available at [http://localhost:80](http://localhost:80).
+
+3.  **To stop the application:**
+    ```bash
+    docker-compose down
+    ```
+
+## How to Run manually 
+
+1.  **Clone the repository:**
+    ```bash
+    git clone https://raw.githubusercontent.com/swe-students-fall2025/5-final-sudo/
+    cd 4-final-random_unkinger
+    ```
+
+2.  **Navigate to the `front-end` directory and install dependencies:**
+    ```bash
+    cd front-end
+    npm start
+    npm install
+    ```
+
+3.  **Install backend and start the backend server:**
+    ```bash
+    cd back-end
+    npm install
+    npm start
+    ```
+
+## How to Contribute
+We welcome contributions to NutriLens! Please read our [CONTRIBUTING.md](https://github.com/agile-students-fall2025/4-final-random_unkinger/blob/master/CONTRIBUTING.md) file for details on:
+- Our Code of Conduct and Team Norms
+- The Development Workflow and Git Practices
+- How to set up your local development environment
+- How to submit changes and create pull requests
+
+## Building and Testing
+*To be updated once the project reaches this stage*
+
+## Project Links
+[Product Backlog & Sprint Task Board](https://github.com/orgs/agile-students-fall2025/projects/53)
